@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "injfuzz"
+version = "0.1.0"
+description = "Context-aware injection fuzzlist generator (SQLi first; NoSQLi/XPath/LDAP/SSTI planned). Generates payload files for manual testing — never sends traffic."
+readme = "README.md"
+requires-python = ">=3.8"
+license = { text = "MIT" }
+authors = [{ name = "Xorriath" }]
+keywords = ["sqli", "fuzzing", "pentest", "security", "burp", "wordlist"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Topic :: Security",
+    "Environment :: Console",
+]
+# Runtime uses the standard library only — no dependencies on purpose, so
+# `pipx install git+https://...` produces a clean, dependency-free venv.
+dependencies = []
+
+[project.scripts]
+injfuzz = "injfuzz.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/Xorriath/injfuzz"
+
+[tool.setuptools.packages.find]
+where = ["src"]
